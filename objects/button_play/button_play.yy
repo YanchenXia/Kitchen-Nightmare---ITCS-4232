@@ -7,7 +7,9 @@
   ],
   "managed":true,
   "name":"button_play",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"button_parent","path":"objects/button_parent/button_parent.yy",},"propertyId":{"name":"button_text","path":"objects/button_parent/button_parent.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"Play",},
+  ],
   "parent":{
     "name":"Buttons",
     "path":"folders/Object/Buttons.yy",
@@ -33,7 +35,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"Button",
+    "path":"sprites/Button/Button.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
