@@ -17,8 +17,8 @@
   ],
   "name":"Kitchen",
   "parent":{
-    "name":"Kitchen Knightmare",
-    "path":"Kitchen Knightmare.yyp",
+    "name":"Rooms",
+    "path":"folders/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

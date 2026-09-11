@@ -11,6 +11,7 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Object","folderPath":"folders/Object.yy","name":"Object","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Buttons","folderPath":"folders/Object/Buttons.yy","name":"Buttons","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
@@ -25,13 +26,19 @@
   "resources":[
     {"id":{"name":"fnt_menu","path":"fonts/fnt_menu/fnt_menu.yy",},},
     {"id":{"name":"button_parent","path":"objects/button_parent/button_parent.yy",},},
+    {"id":{"name":"button_play","path":"objects/button_play/button_play.yy",},},
+    {"id":{"name":"button_setting","path":"objects/button_setting/button_setting.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
+    {"id":{"name":"Home","path":"rooms/Home/Home.yy",},},
     {"id":{"name":"Kitchen","path":"rooms/Kitchen/Kitchen.yy",},},
+    {"id":{"name":"Setting","path":"rooms/Setting/Setting.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"Home","path":"rooms/Home/Home.yy",},},
     {"roomId":{"name":"Kitchen","path":"rooms/Kitchen/Kitchen.yy",},},
+    {"roomId":{"name":"Setting","path":"rooms/Setting/Setting.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
