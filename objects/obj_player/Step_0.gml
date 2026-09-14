@@ -21,3 +21,37 @@ y += move_y * move_speed;
 // Keep player inside room
 x = clamp(x, 16, room_width - 16);
 y = clamp(y, 16, room_height - 16);
+
+
+//auto attack
+attack_timer--;
+
+if (attack_timer <= 0)
+{
+    if (instance_exists(obj_enemy))
+    {
+        var target = instance_nearest(x, y, obj_enemy);
+
+        if (target != noone)
+        {
+            var knife = instance_create_depth(
+                x,
+                y,
+                depth - 1,
+                obj_knife
+            );
+
+            knife.direction = point_direction(
+                x,
+                y,
+                target.x,
+                target.y
+            );
+			
+			knife.image_angle = knife.direction;
+            knife.speed = 8;
+        }
+    }
+
+    attack_timer = attack_delay;
+}
