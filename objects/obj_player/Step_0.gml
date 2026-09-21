@@ -17,6 +17,23 @@ if (move_x != 0 || move_y != 0)
 x += move_x * move_speed;
 y += move_y * move_speed;
 
+if (move_x != 0 || move_y != 0)
+{
+    if (sprite_index != spr_walkingchef)
+    {
+        sprite_index = spr_walkingchef;
+        image_index = 0;
+    }
+}
+else
+{
+    if (sprite_index != spr_chef)
+    {
+        sprite_index = spr_chef;
+        image_index = 0;
+    }
+}
+
 
 // Keep player inside room
 x = clamp(x, 16, room_width - 16);

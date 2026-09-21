@@ -53,6 +53,7 @@
     {"id":{"name":"spr_chef","path":"sprites/spr_chef/spr_chef.yy",},},
     {"id":{"name":"spr_knife","path":"sprites/spr_knife/spr_knife.yy",},},
     {"id":{"name":"spr_tomato","path":"sprites/spr_tomato/spr_tomato.yy",},},
+    {"id":{"name":"spr_walkingchef","path":"sprites/spr_walkingchef/spr_walkingchef.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
