@@ -26,6 +26,7 @@
   },
   "name":"Kitchen Knightmare",
   "resources":[
+    {"id":{"name":"fnt_help","path":"fonts/fnt_help/fnt_help.yy",},},
     {"id":{"name":"fnt_menu","path":"fonts/fnt_menu/fnt_menu.yy",},},
     {"id":{"name":"button_back","path":"objects/button_back/button_back.yy",},},
     {"id":{"name":"button_help","path":"objects/button_help/button_help.yy",},},
