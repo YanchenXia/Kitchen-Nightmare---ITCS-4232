@@ -9,8 +9,8 @@
   "name":"obj_player",
   "overriddenProperties":[],
   "parent":{
-    "name":"Object",
-    "path":"folders/Object.yy",
+    "name":"Objects",
+    "path":"folders/Object/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,
