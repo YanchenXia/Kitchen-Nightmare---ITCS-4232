@@ -40,35 +40,71 @@ x = clamp(x, 16, room_width - 16);
 y = clamp(y, 16, room_height - 16);
 
 
-//auto attack
-attack_timer--;
+////auto attack
+//attack_timer--;
 
-if (attack_timer <= 0)
+//if (attack_timer <= 0)
+//{
+//    if (instance_exists(obj_enemy))
+//    {
+//        var target = instance_nearest(x, y, obj_enemy);
+
+//        if (target != noone)
+//        {
+//            var attack_dir = point_direction(
+//			    x,
+//			    y,
+//			    target.x,
+//			    target.y
+//			);
+
+//			var spawn_distance = 100;
+
+//			var spawn_x = x + lengthdir_x(spawn_distance, attack_dir);
+//			var spawn_y = y + lengthdir_y(spawn_distance, attack_dir);
+
+//			var knife = instance_create_depth(
+//			    spawn_x,
+//			    spawn_y,
+//			    depth - 1,
+//			    obj_knife
+//			);
+
+//			knife.direction = attack_dir;
+//			knife.image_angle = attack_dir;
+//			knife.speed = 8;
+//        }
+//		attack_timer = attack_delay;
+//    }
+//}
+
+// Level up
+if (xp >= xp_to_level)
 {
-    if (instance_exists(obj_enemy))
-    {
-        var target = instance_nearest(x, y, obj_enemy);
+    xp -= xp_to_level;
 
-        if (target != noone)
-        {
-            var knife = instance_create_depth(
-                x,
-                y,
-                depth - 1,
-                obj_knife
-            );
+    level += 1;
 
-            knife.direction = point_direction(
-                x,
-                y,
-                target.x,
-                target.y
-            );
-			
-			knife.image_angle = knife.direction;
-            knife.speed = 8;
-        }
-    }
+    xp_to_level += 3;
 
-    attack_timer = attack_delay;
+    show_debug_message(
+        "LEVEL UP! Level " + string(level)
+    );
+}
+
+// Hurt / invincibility timer
+if (hurt_timer > 0)
+{
+    hurt_timer--;
+    image_blend = c_red;
+}
+else
+{
+    image_blend = c_white;
+}
+
+// Player death
+if (hp <= 0)
+{
+    instance_destroy();
 }
