@@ -1,6 +1,6 @@
 if (!variable_global_exists("music_volume"))
 {
-    global.music_volume = 1;
+    global.music_volume = 0.8;
 }
 
 if (!audio_is_playing(snd_music_menu))
