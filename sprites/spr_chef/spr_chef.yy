@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_chef",
   "bboxMode":0,
-  "bbox_bottom":446,
+  "bbox_bottom":110,
   "bbox_left":0,
-  "bbox_right":180,
+  "bbox_right":44,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,15 +12,15 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"21afebcc-c5bb-4724-ac54-7c9dedcc85c8","name":"21afebcc-c5bb-4724-ac54-7c9dedcc85c8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"71ee46db-0789-4e40-8481-e41e0cd1d5bf","name":"71ee46db-0789-4e40-8481-e41e0cd1d5bf","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"1d9e06b3-1a7f-4a1a-9b25-04cedc7a32e9","name":"1d9e06b3-1a7f-4a1a-9b25-04cedc7a32e9","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"4a602a48-f563-4d49-934f-b39f8596fa27","name":"4a602a48-f563-4d49-934f-b39f8596fa27","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":447,
+  "height":111,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"e9d706d6-559b-4051-8dcb-0ea9b0a4124e","blendMode":0,"displayName":"default","isLocked":false,"name":"e9d706d6-559b-4051-8dcb-0ea9b0a4124e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"137c050d-1303-4ba2-b54f-65390b985578","blendMode":0,"displayName":"default","isLocked":false,"name":"137c050d-1303-4ba2-b54f-65390b985578","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_chef",
   "nineSlice":{
@@ -89,17 +89,17 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"21afebcc-c5bb-4724-ac54-7c9dedcc85c8","path":"sprites/spr_chef/spr_chef.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"92f71a7d-fbe9-4160-a53a-e1763d57b344","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1d9e06b3-1a7f-4a1a-9b25-04cedc7a32e9","path":"sprites/spr_chef/spr_chef.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"141997a6-cb09-47c0-bb67-6916701efd6a","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"71ee46db-0789-4e40-8481-e41e0cd1d5bf","path":"sprites/spr_chef/spr_chef.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"e7afb998-ad51-4642-ab96-5f72dfd7955d","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"4a602a48-f563-4d49-934f-b39f8596fa27","path":"sprites/spr_chef/spr_chef.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"d9c7975b-e307-4bcb-9e43-2940777567f2","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":90,
-    "yorigin":223,
+    "xorigin":22,
+    "yorigin":55,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
@@ -109,5 +109,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":181,
+  "width":45,
 }

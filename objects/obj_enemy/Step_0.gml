@@ -1,3 +1,5 @@
+if (global.game_paused) exit;
+
 if (instance_exists(obj_player))
 {
     var dir = point_direction(x, y, obj_player.x, obj_player.y);

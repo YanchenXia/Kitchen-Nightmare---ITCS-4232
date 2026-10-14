@@ -1,3 +1,5 @@
+if (global.game_paused) exit;
+
 // Get movement input
 var move_x = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 var move_y = keyboard_check(ord("S")) - keyboard_check(ord("W"));
@@ -40,56 +42,72 @@ x = clamp(x, 16, room_width - 16);
 y = clamp(y, 16, room_height - 16);
 
 
-////auto attack
-//attack_timer--;
+//auto attack
+attack_timer--;
 
-//if (attack_timer <= 0)
-//{
-//    if (instance_exists(obj_enemy))
-//    {
-//        var target = instance_nearest(x, y, obj_enemy);
+if (attack_timer <= 0)
+{
+    if (instance_exists(obj_enemy))
+    {
+        var target = instance_nearest(x, y, obj_enemy);
+	if (target != noone)
+	{
+	    var target_distance = point_distance(
+	        x,
+	        y,
+	        target.x,
+	        target.y
+	    );
 
-//        if (target != noone)
-//        {
-//            var attack_dir = point_direction(
-//			    x,
-//			    y,
-//			    target.x,
-//			    target.y
-//			);
+	    if (target_distance <= attack_range)
+	    {
+	        var attack_dir = point_direction(
+	            x,
+	            y,
+	            target.x,
+	            target.y
+	        );
 
-//			var spawn_distance = 100;
+	        var spawn_distance = 40;
 
-//			var spawn_x = x + lengthdir_x(spawn_distance, attack_dir);
-//			var spawn_y = y + lengthdir_y(spawn_distance, attack_dir);
+	        var spawn_x = x + lengthdir_x(
+	            spawn_distance,
+	            attack_dir
+	        );
 
-//			var knife = instance_create_depth(
-//			    spawn_x,
-//			    spawn_y,
-//			    depth - 1,
-//			    obj_knife
-//			);
+	        var spawn_y = y + lengthdir_y(
+	            spawn_distance,
+	            attack_dir
+	        );
 
-//			knife.direction = attack_dir;
-//			knife.image_angle = attack_dir;
-//			knife.speed = 8;
-//        }
-//		attack_timer = attack_delay;
-//    }
-//}
+	        var knife = instance_create_depth(
+	            spawn_x,
+	            spawn_y,
+	            depth - 1,
+	            obj_knife
+	        );
+
+	        knife.direction = attack_dir;
+	        knife.image_angle = attack_dir;
+	        knife.speed = 8;
+	        knife.damage = knife_damage;
+
+	        attack_timer = attack_delay;
+	    }
+	}
+}
+}
 
 // Level up
-if (xp >= xp_to_level)
+if (xp >= xp_to_level && !global.game_paused)
 {
     xp -= xp_to_level;
-
     level += 1;
-
     xp_to_level += 3;
 
-    show_debug_message(
-        "LEVEL UP! Level " + string(level)
-    );
+    global.game_paused = true;
+
+    instance_create_layer(0, 0, "Instances", obj_levelup_menu);
 }
 
 // Hurt / invincibility timer
