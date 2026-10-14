@@ -1,53 +1,79 @@
-// Don't spawn enemies while the level-up menu is open
+// Pause spawning during level-up menu
 if (global.game_paused)
 {
     exit;
 }
 
 
-// Count down spawn timer
+// Countdown
 spawn_timer--;
 
 
-// Spawn enemy
 if (spawn_timer <= 0)
 {
-    // Only spawn if we're below the enemy limit
     if (instance_number(obj_enemy) < max_enemies)
     {
+        // Get current camera
+        var cam = view_camera[0];
+
+        var cam_x = camera_get_view_x(cam);
+        var cam_y = camera_get_view_y(cam);
+
+        var cam_w = camera_get_view_width(cam);
+        var cam_h = camera_get_view_height(cam);
+
+        // How far outside the screen enemies appear
+        var spawn_margin = 75;
+
         var spawn_x;
         var spawn_y;
 
-        // Pick one of the four sides of the room
+        // Choose screen edge
         var side = irandom(3);
 
         switch (side)
         {
             // TOP
             case 0:
-                spawn_x = random(room_width);
-                spawn_y = -30;
+                spawn_x = random_range(
+                    cam_x,
+                    cam_x + cam_w
+                );
+
+                spawn_y = cam_y - spawn_margin;
             break;
 
 
             // BOTTOM
             case 1:
-                spawn_x = random(room_width);
-                spawn_y = room_height + 30;
+                spawn_x = random_range(
+                    cam_x,
+                    cam_x + cam_w
+                );
+
+                spawn_y = cam_y + cam_h + spawn_margin;
             break;
 
 
             // LEFT
             case 2:
-                spawn_x = -30;
-                spawn_y = random(room_height);
+                spawn_x = cam_x - spawn_margin;
+
+                spawn_y = random_range(
+                    cam_y,
+                    cam_y + cam_h
+                );
             break;
 
 
             // RIGHT
             case 3:
-                spawn_x = room_width + 30;
-                spawn_y = random(room_height);
+                spawn_x = cam_x + cam_w + spawn_margin;
+
+                spawn_y = random_range(
+                    cam_y,
+                    cam_y + cam_h
+                );
             break;
         }
 
@@ -61,6 +87,9 @@ if (spawn_timer <= 0)
     }
 
 
-    // Reset timer
-    spawn_timer = spawn_delay;
+    // Randomized delay
+    spawn_timer = irandom_range(
+        spawn_delay - 10,
+        spawn_delay + 10
+    );
 }
