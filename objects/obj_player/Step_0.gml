@@ -75,7 +75,32 @@ if (attack_timer <= 0)
 	            target.x,
 	            target.y
 	        );
+			
+			// Attack effect
+			var effect_distance = 25;
 
+			var effect_x = x + lengthdir_x(
+			    effect_distance,
+			    attack_dir
+			);
+
+			var effect_y = y + lengthdir_y(
+			    effect_distance,
+			    attack_dir
+			);
+
+			var effect = instance_create_depth(
+			    effect_x,
+			    effect_y,
+			    depth - 2,
+			    obj_attack_fx
+			);
+
+			effect.image_angle = attack_dir;
+			effect.image_xscale = 0.3;
+			effect.image_yscale = 0.3;
+
+			//knife attack
 	        var spawn_distance = 40;
 
 	        var spawn_x = x + lengthdir_x(
