@@ -1,4 +1,12 @@
-if (global.game_paused) exit;
+if (global.game_paused)
+{
+	exit;
+}
+
+if (global.game_over)
+{
+    exit;
+}
 
 if (instance_exists(obj_player))
 {

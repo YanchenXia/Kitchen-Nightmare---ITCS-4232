@@ -1,6 +1,6 @@
 move_speed = 4;
 
-hp = 100;
+hp = 10;
 max_hp = 100;
 
 attack_timer = 0;
@@ -18,3 +18,5 @@ knife_damage = 1;
 projectile_count = 1;
 
 global.game_paused = false;
+
+global.game_over = false;

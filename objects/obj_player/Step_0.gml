@@ -1,4 +1,12 @@
-if (global.game_paused) exit;
+if (global.game_paused) 
+{
+	exit;
+}
+
+if (global.game_over)
+{
+    exit;
+}
 
 // Get movement input
 var move_x = keyboard_check(ord("D")) - keyboard_check(ord("A"));
