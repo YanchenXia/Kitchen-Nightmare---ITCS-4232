@@ -44,6 +44,15 @@ else
     }
 }
 
+// Track facing direction
+if (move_x > 0)
+{
+    facing = 1;
+}
+else if (move_x < 0)
+{
+    facing = -1;
+}
 
 // Keep player inside room
 x = clamp(x, 16, room_width - 16);
@@ -75,30 +84,6 @@ if (attack_timer <= 0)
 	            target.x,
 	            target.y
 	        );
-			
-			// Attack effect
-			var effect_distance = 25;
-
-			var effect_x = x + lengthdir_x(
-			    effect_distance,
-			    attack_dir
-			);
-
-			var effect_y = y + lengthdir_y(
-			    effect_distance,
-			    attack_dir
-			);
-
-			var effect = instance_create_depth(
-			    effect_x,
-			    effect_y,
-			    depth - 2,
-			    obj_attack_fx
-			);
-
-			effect.image_angle = attack_dir;
-			effect.image_xscale = 0.3;
-			effect.image_yscale = 0.3;
 
 			//knife attack
 	        var spawn_distance = 40;
@@ -129,6 +114,39 @@ if (attack_timer <= 0)
 	    }
 	}
 }
+}
+
+// ==============================
+// FRYING PAN ATTACK
+// ==============================
+
+if (pan_unlocked)
+{
+    pan_timer--;
+
+    if (pan_timer <= 0)
+    {
+        // Spawn attack in front of player
+        var effect_x = x + (pan_offset * facing);
+        var effect_y = y;
+
+        var pan = instance_create_depth(
+            effect_x,
+            effect_y,
+            depth - 2,
+            obj_attack_fx
+        );
+
+        // Flip based on which way player is facing
+        pan.image_xscale = pan_scale * facing;
+        pan.image_yscale = pan_scale;
+
+        // Pass damage to attack object
+        pan.damage = pan_damage;
+
+        // Reset pan cooldown
+        pan_timer = pan_attack_delay;
+    }
 }
 
 // Level up
