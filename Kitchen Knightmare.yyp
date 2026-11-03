@@ -84,6 +84,7 @@
     {"id":{"name":"spr_frying_pan","path":"sprites/spr_frying_pan/spr_frying_pan.yy",},},
     {"id":{"name":"spr_kitchen_floor","path":"sprites/spr_kitchen_floor/spr_kitchen_floor.yy",},},
     {"id":{"name":"spr_knife","path":"sprites/spr_knife/spr_knife.yy",},},
+    {"id":{"name":"spr_Mstar","path":"sprites/spr_Mstar/spr_Mstar.yy",},},
     {"id":{"name":"spr_potato","path":"sprites/spr_potato/spr_potato.yy",},},
     {"id":{"name":"spr_rat","path":"sprites/spr_rat/spr_rat.yy",},},
     {"id":{"name":"spr_recipe","path":"sprites/spr_recipe/spr_recipe.yy",},},
