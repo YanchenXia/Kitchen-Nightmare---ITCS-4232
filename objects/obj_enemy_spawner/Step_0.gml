@@ -145,12 +145,31 @@ if (spawn_timer <= 0)
         }
 
 
-        instance_create_depth(
-            spawn_x,
-            spawn_y,
-            0,
-            obj_enemy
-        );
+       var enemy_to_spawn = obj_enemy;
+
+		if (global.difficulty_level >= 7)
+		{
+		    // Late game: 40% potato
+		    if (irandom(99) < 40)
+		    {
+		        enemy_to_spawn = obj_potato;
+		    }
+		}
+		else if (global.difficulty_level >= 3)
+		{
+		    // Mid game: 20% potato
+		    if (irandom(99) < 20)
+		    {
+		        enemy_to_spawn = obj_potato;
+		    }
+		}
+
+		instance_create_depth(
+		    spawn_x,
+		    spawn_y,
+		    0,
+		    enemy_to_spawn
+		);
     }
 
 

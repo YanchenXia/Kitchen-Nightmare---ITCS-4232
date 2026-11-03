@@ -3,7 +3,7 @@
 // ==============================
 
 // Time elapsed in seconds
-run_time = 0;
+run_time = 250;
 
 // 5 minute run
 run_length = 300;
