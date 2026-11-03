@@ -4,6 +4,73 @@ if (global.game_paused)
     exit;
 }
 
+if (global.game_over)
+{
+    exit;
+}
+
+if (global.run_complete)
+{
+    exit;
+}
+
+// ==============================
+// DIFFICULTY SETTINGS
+// ==============================
+
+switch (global.difficulty_level)
+{
+    case 1:
+        spawn_delay = 100;
+        max_enemies = 12;
+    break;
+
+    case 2:
+        spawn_delay = 95;
+        max_enemies = 14;
+    break;
+
+    case 3:
+        spawn_delay = 90;
+        max_enemies = 16;
+    break;
+
+    case 4:
+        spawn_delay = 82;
+        max_enemies = 18;
+    break;
+
+    case 5:
+        spawn_delay = 75;
+        max_enemies = 21;
+    break;
+
+    case 6:
+        spawn_delay = 68;
+        max_enemies = 24;
+    break;
+
+    case 7:
+        spawn_delay = 60;
+        max_enemies = 28;
+    break;
+
+    case 8:
+        spawn_delay = 54;
+        max_enemies = 32;
+    break;
+
+    case 9:
+        spawn_delay = 48;
+        max_enemies = 36;
+    break;
+
+    case 10:
+        spawn_delay = 42;
+        max_enemies = 40;
+    break;
+}
+
 
 // Countdown
 spawn_timer--;
