@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.7643311,
+  "duration":1.1112698,
   "exportDir":"",
   "name":"snd_knife_stab",
   "parent":{

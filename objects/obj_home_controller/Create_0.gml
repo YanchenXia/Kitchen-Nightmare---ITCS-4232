@@ -1,7 +1,7 @@
 // Initialize music volume
 if (!variable_global_exists("music_volume"))
 {
-    global.music_volume = 0.8;
+    global.music_volume = 0.6;
 }
 
 // Initialize selected music track
@@ -38,5 +38,5 @@ audio_sound_gain(global.current_music, global.music_volume, 0);
 // Initialize sound effect volume
 if (!variable_global_exists("sfx_volume"))
 {
-    global.sfx_volume = 0.8;
+    global.sfx_volume = 0.6;
 }
