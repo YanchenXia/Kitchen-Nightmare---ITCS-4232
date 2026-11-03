@@ -145,33 +145,51 @@ if (spawn_timer <= 0)
         }
 
 
-       var enemy_to_spawn = obj_enemy;
+		var enemy_to_spawn = obj_enemy;
 
+		var roll = irandom(99);
+
+		// Late game
 		if (global.difficulty_level >= 7)
 		{
-		    // Late game: 40% potato
-		    if (irandom(99) < 40)
+		    if (roll < 25)
 		    {
-		        enemy_to_spawn = obj_potato;
+		        enemy_to_spawn = obj_rat;
 		    }
-		}
-		else if (global.difficulty_level >= 3)
-		{
-		    // Mid game: 20% potato
-		    if (irandom(99) < 20)
+		    else if (roll < 50)
 		    {
 		        enemy_to_spawn = obj_potato;
 		    }
 		}
 
+		// Mid game
+		else if (global.difficulty_level >= 4)
+		{
+		    if (roll < 20)
+		    {
+		        enemy_to_spawn = obj_rat;
+		    }
+		    else if (roll < 35)
+		    {
+		        enemy_to_spawn = obj_potato;
+		    }
+		}
+
+		// Early-mid game
+		else if (global.difficulty_level >= 3)
+		{
+		    if (roll < 15)
+		    {
+		        enemy_to_spawn = obj_potato;
+		    }
+		}
 		instance_create_depth(
 		    spawn_x,
 		    spawn_y,
 		    0,
 		    enemy_to_spawn
 		);
-    }
-
+	}
 
     // Randomized delay
     spawn_timer = irandom_range(
