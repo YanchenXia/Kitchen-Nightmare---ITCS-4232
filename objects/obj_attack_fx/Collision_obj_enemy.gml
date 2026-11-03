@@ -19,5 +19,6 @@ if (other.hp <= 0)
         obj_recipe
     );
 
+    audio_play_sound(snd_pan_hit_enemy, 1, false);
     instance_destroy(other);
 }

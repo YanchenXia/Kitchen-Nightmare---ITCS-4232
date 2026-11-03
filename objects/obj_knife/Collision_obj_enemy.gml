@@ -19,7 +19,9 @@ if (other.hp <= 0)
         obj_recipe
     );
 
+    audio_play_sound(snd_knife_stab, 1, false);
     instance_destroy(other);
+	
 }
 
 instance_destroy();

@@ -1,6 +1,6 @@
 if (global.game_paused) 
 {
-	exit;
+    exit;
 }
 
 if (global.game_over)
@@ -12,7 +12,6 @@ if (global.game_over)
 var move_x = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 var move_y = keyboard_check(ord("S")) - keyboard_check(ord("W"));
 
-
 // Prevent diagonal movement from being faster
 if (move_x != 0 || move_y != 0)
 {
@@ -21,7 +20,6 @@ if (move_x != 0 || move_y != 0)
     move_x /= move_length;
     move_y /= move_length;
 }
-
 
 // Move player
 x += move_x * move_speed;
@@ -58,8 +56,10 @@ else if (move_x < 0)
 x = clamp(x, 16, room_width - 16);
 y = clamp(y, 16, room_height - 16);
 
+// ==============================
+// AUTO KNIFE ATTACK
+// ==============================
 
-//auto attack
 attack_timer--;
 
 if (attack_timer <= 0)
@@ -67,53 +67,53 @@ if (attack_timer <= 0)
     if (instance_exists(obj_enemy))
     {
         var target = instance_nearest(x, y, obj_enemy);
-	if (target != noone)
-	{
-	    var target_distance = point_distance(
-	        x,
-	        y,
-	        target.x,
-	        target.y
-	    );
 
-	    if (target_distance <= attack_range)
-	    {
-	        var attack_dir = point_direction(
-	            x,
-	            y,
-	            target.x,
-	            target.y
-	        );
+        if (target != noone)
+        {
+            var target_distance = point_distance(
+                x, y,
+                target.x, target.y
+            );
 
-			//knife attack
-	        var spawn_distance = 40;
+            if (target_distance <= attack_range)
+            {
+                var attack_dir = point_direction(
+                    x, y,
+                    target.x, target.y
+                );
 
-	        var spawn_x = x + lengthdir_x(
-	            spawn_distance,
-	            attack_dir
-	        );
+                // Knife attack
+                var spawn_distance = 40;
 
-	        var spawn_y = y + lengthdir_y(
-	            spawn_distance,
-	            attack_dir
-	        );
+                var spawn_x = x + lengthdir_x(
+                    spawn_distance,
+                    attack_dir
+                );
 
-	        var knife = instance_create_depth(
-	            spawn_x,
-	            spawn_y,
-	            depth - 1,
-	            obj_knife
-	        );
+                var spawn_y = y + lengthdir_y(
+                    spawn_distance,
+                    attack_dir
+                );
 
-	        knife.direction = attack_dir;
-	        knife.image_angle = attack_dir;
-	        knife.speed = 8;
-	        knife.damage = knife_damage;
+                var knife = instance_create_depth(
+                    spawn_x,
+                    spawn_y,
+                    depth - 1,
+                    obj_knife
+                );
 
-	        attack_timer = attack_delay;
-	    }
-	}
-}
+                knife.direction = attack_dir;
+                knife.image_angle = attack_dir;
+                knife.speed = 8;
+                knife.damage = knife_damage;
+
+                // Knife throwing sound
+                audio_play_sound(snd_knife_throw, 1, false);
+
+                attack_timer = attack_delay;
+            }
+        }
+    }
 }
 
 // ==============================
@@ -144,12 +144,18 @@ if (pan_unlocked)
         // Pass damage to attack object
         pan.damage = pan_damage;
 
+        // Pan usage sound
+        audio_play_sound(snd_pan_hit, 1, false);
+
         // Reset pan cooldown
         pan_timer = pan_attack_delay;
     }
 }
 
-// Level up
+// ==============================
+// LEVEL UP
+// ==============================
+
 if (xp >= xp_to_level && !global.game_paused)
 {
     xp -= xp_to_level;
@@ -161,7 +167,10 @@ if (xp >= xp_to_level && !global.game_paused)
     instance_create_layer(0, 0, "Instances", obj_levelup_menu);
 }
 
-// Hurt / invincibility timer
+// ==============================
+// HURT / INVINCIBILITY TIMER
+// ==============================
+
 if (hurt_timer > 0)
 {
     hurt_timer--;
@@ -172,7 +181,10 @@ else
     image_blend = c_white;
 }
 
-// Player death
+// ==============================
+// PLAYER DEATH
+// ==============================
+
 if (hp <= 0)
 {
     instance_destroy();

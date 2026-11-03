@@ -1,4 +1,5 @@
 // Inherit the parent event
 event_inherited();
 
-room_goto(Kitchen)
+audio_play_sound(snd_start_game, 1, false);
+
