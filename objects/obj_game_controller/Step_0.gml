@@ -1,4 +1,4 @@
-// Don't advance time while paused or game over
+// Stop game timer while paused or game over
 if (global.game_paused || global.game_over)
 {
     exit;
@@ -9,7 +9,17 @@ if (global.game_paused || global.game_over)
 // RUN TIMER
 // ==============================
 
-run_time += 1 / room_speed;
+if (!global.run_complete)
+{
+    run_time += 1 / room_speed;
+
+    // End the run exactly at the limit
+    if (run_time >= run_length)
+    {
+        run_time = run_length;
+        global.run_complete = true;
+    }
+}
 
 
 // ==============================
@@ -52,11 +62,34 @@ else if (run_time < 270)
 {
     global.difficulty_level = 9;
 }
-else if (run_time < run_length)
+else
 {
     global.difficulty_level = 10;
 }
-else
+
+
+// ==============================
+// SPAWN BOSS
+// ==============================
+
+if (global.run_complete && !global.boss_spawned)
 {
-    global.run_complete = true;
+    global.boss_spawned = true;
+
+    var cam = view_camera[0];
+
+    var cam_x = camera_get_view_x(cam);
+    var cam_y = camera_get_view_y(cam);
+    var cam_w = camera_get_view_width(cam);
+
+    // Spawn above the visible camera
+    var boss_x = cam_x + (cam_w / 2);
+    var boss_y = cam_y - 120;
+
+    instance_create_depth(
+        boss_x,
+        boss_y,
+        -100,
+        obj_fridge
+    );
 }

@@ -54,6 +54,12 @@ pan_scale = 0.3;
 // How far in front of player the swipe appears
 pan_offset = 35;
 
+// How far in front the pan checks
+pan_range = 120;
+
+// How far above/below the player it checks
+pan_half_height = 55;
+
 
 // ==============================
 // LEVEL / XP

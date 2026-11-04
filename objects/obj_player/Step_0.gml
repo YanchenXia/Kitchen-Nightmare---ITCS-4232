@@ -126,29 +126,61 @@ if (pan_unlocked)
 
     if (pan_timer <= 0)
     {
-        // Spawn attack in front of player
-        var effect_x = x + (pan_offset * facing);
-        var effect_y = y;
+        var check_left;
+        var check_right;
 
-        var pan = instance_create_depth(
-            effect_x,
-            effect_y,
-            depth - 2,
-            obj_attack_fx
+        // Detection area depends on facing direction
+        if (facing == 1)
+        {
+            // Facing right
+            check_left = x;
+            check_right = x + pan_range;
+        }
+        else
+        {
+            // Facing left
+            check_left = x - pan_range;
+            check_right = x;
+        }
+
+        // Look for ANY enemy in front of player
+        var pan_target = collision_rectangle(
+            check_left,
+            y - pan_half_height,
+            check_right,
+            y + pan_half_height,
+            obj_enemy,
+            false,
+            true
         );
 
-        // Flip based on which way player is facing
-        pan.image_xscale = pan_scale * facing;
-        pan.image_yscale = pan_scale;
+        // Only swing if something is actually there
+        if (pan_target != noone)
+        {
+            var effect_x = x + (pan_offset * facing);
+            var effect_y = y;
 
-        // Pass damage to attack object
-        pan.damage = pan_damage;
+            var pan = instance_create_depth(
+                effect_x,
+                effect_y,
+                depth - 2,
+                obj_attack_fx
+            );
 
-        // Pan usage sound
-        audio_play_sound(snd_pan_hit, 1, false);
+            pan.image_xscale = pan_scale * facing;
+            pan.image_yscale = pan_scale;
 
-        // Reset pan cooldown
-        pan_timer = pan_attack_delay;
+            pan.damage = pan_damage;
+
+            // Swing SFX only happens when an enemy triggered it
+            audio_play_sound(
+                snd_pan_hit,
+                1,
+                false
+            );
+
+            pan_timer = pan_attack_delay;
+        }
     }
 }
 
