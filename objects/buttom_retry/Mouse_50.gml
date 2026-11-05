@@ -1,4 +1,4 @@
-if (global.game_over)
+if (global.game_over || global.run_complete)
 {
     var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;
@@ -12,6 +12,11 @@ if (global.game_over)
         cx + 100, cy + 110
     ))
     {
+        global.game_over = false;
+        global.run_complete = false;
+        global.boss_spawned = false;
+        global.boss_defeated = false;
+
         room_restart();
     }
 }

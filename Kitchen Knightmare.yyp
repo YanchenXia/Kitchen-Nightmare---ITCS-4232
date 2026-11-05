@@ -64,6 +64,7 @@
     {"id":{"name":"obj_rat","path":"objects/obj_rat/obj_rat.yy",},},
     {"id":{"name":"obj_recipe","path":"objects/obj_recipe/obj_recipe.yy",},},
     {"id":{"name":"obj_setting_controller","path":"objects/obj_setting_controller/obj_setting_controller.yy",},},
+    {"id":{"name":"obj_winning_screen","path":"objects/obj_winning_screen/obj_winning_screen.yy",},},
     {"id":{"name":"Help","path":"rooms/Help/Help.yy",},},
     {"id":{"name":"Home","path":"rooms/Home/Home.yy",},},
     {"id":{"name":"Kitchen","path":"rooms/Kitchen/Kitchen.yy",},},

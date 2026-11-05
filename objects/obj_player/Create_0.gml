@@ -27,7 +27,7 @@ attack_timer = 0;
 attack_delay = 45;
 attack_range = 350;
 
-knife_damage = 1;
+knife_damage = 100;
 
 // Keep this for future upgrades
 projectile_count = 1;
@@ -76,4 +76,5 @@ xp_to_level = 5;
 
 global.game_paused = false;
 global.game_over = false;
+global.run_complete = false;
 

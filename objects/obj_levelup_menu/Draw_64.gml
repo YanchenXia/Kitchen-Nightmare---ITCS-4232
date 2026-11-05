@@ -12,10 +12,8 @@ draw_set_alpha(0.85);
 draw_set_color(c_black);
 
 draw_rectangle(
-    0,
-    0,
-    gui_w,
-    gui_h,
+    0, 0,
+    gui_w, gui_h,
     false
 );
 
@@ -52,32 +50,26 @@ draw_text(
 // ==============================
 
 var total_width =
-    (card_width * 3)
-    + (card_gap * 2);
+    (card_width * 3) + (card_gap * 2);
 
 var start_x =
     (gui_w - total_width) / 2;
 
 var card_top = 220;
-var card_bottom =
-    card_top + card_height;
+var card_bottom = card_top + card_height;
 
 
+// Card 1
 var card1_left = start_x;
-var card1_right =
-    card1_left + card_width;
+var card1_right = card1_left + card_width;
 
-var card2_left =
-    card1_right + card_gap;
+// Card 2
+var card2_left = card1_right + card_gap;
+var card2_right = card2_left + card_width;
 
-var card2_right =
-    card2_left + card_width;
-
-var card3_left =
-    card2_right + card_gap;
-
-var card3_right =
-    card3_left + card_width;
+// Card 3
+var card3_left = card2_right + card_gap;
+var card3_right = card3_left + card_width;
 
 
 // ==============================
@@ -142,184 +134,239 @@ draw_rectangle(
 
 
 // ==============================
-// CARD CENTERS
+// DRAW RANDOMIZED UPGRADES
 // ==============================
 
-var card1_x =
-    (card1_left + card1_right) / 2;
+var card_center_x = 0;
+var upgrade = -1;
 
-var card2_x =
-    (card2_left + card2_right) / 2;
-
-var card3_x =
-    (card3_left + card3_right) / 2;
-
-
-// ==============================
-// WEAPON ICONS
-// ==============================
-
-// Knife icon
-var knife_icon_scale = 1.8;
-
-draw_sprite_ext(
-    spr_knife,
-    0,
-    card1_x,
-    card_top + 70,
-    knife_icon_scale,
-    knife_icon_scale,
-    0,
-    c_white,
-    1
-);
-
-
-// Frying pan icon
-var pan_icon_scale = 1.8;
-
-draw_sprite_ext(
-    spr_frying_pan,
-    0,
-    card2_x,
-    card_top + 70,
-    pan_icon_scale,
-    pan_icon_scale,
-    0,
-    c_white,
-    1
-);
-
-
-// Knife icon again for attack speed
-draw_sprite_ext(
-    spr_knife,
-    0,
-    card3_x,
-    card_top + 70,
-    knife_icon_scale,
-    knife_icon_scale,
-    0,
-    c_white,
-    1
-);
-
-
-// ==============================
-// CARD 1 TEXT
-// ==============================
-
-draw_set_color(c_white);
-
-// Title
-draw_set_font(fnt_help);
-
-draw_text(
-    card1_x,
-    card_top + 145,
-    "Sharper Knives"
-);
-
-// Description
-draw_text_transformed(
-    card1_x,
-    card_top + 195,
-    "+1 Knife Damage",
-    0.7,
-    0.7,
-    0
-);
-
-// Number
-draw_text(
-    card1_x,
-    card_top + 260,
-    "[1]"
-);
-
-
-// ==============================
-// CARD 2 TEXT
-// ==============================
-
-draw_set_font(fnt_help);
-
-if (choice_2 == UP_UNLOCK_PAN)
+for (var i = 0; i < 3; i++)
 {
-    // Title
-    draw_text(
-        card2_x,
-        card_top + 145,
-        "Frying Pan"
-    );
+    // --------------------------
+    // GET CARD CENTER
+    // --------------------------
 
-    // Description
-    draw_text_transformed(
-        card2_x,
-        card_top + 195,
-        "Unlock Weapon",
-        0.8,
-        0.8,
-        0
+    switch (i)
+    {
+        case 0:
+            card_center_x = (card1_left + card1_right) / 2;
+            upgrade = choice_1;
+        break;
+
+        case 1:
+            card_center_x = (card2_left + card2_right) / 2;
+            upgrade = choice_2;
+        break;
+
+        case 2:
+            card_center_x = (card3_left + card3_right) / 2;
+            upgrade = choice_3;
+        break;
+    }
+
+
+    // --------------------------
+    // WEAPON ICONS
+    // --------------------------
+
+    switch (upgrade)
+    {
+        case UP_KNIFE_DAMAGE:
+
+            draw_sprite_ext(
+                spr_knife,
+                0,
+                card_center_x,
+                card_top + 70,
+                1.8,
+                1.8,
+                0,
+                c_white,
+                1
+            );
+
+        break;
+
+
+        case UP_KNIFE_SPEED:
+
+            draw_sprite_ext(
+                spr_knife,
+                0,
+                card_center_x,
+                card_top + 70,
+                1.8,
+                1.8,
+                0,
+                c_white,
+                1
+            );
+
+        break;
+
+
+        case UP_UNLOCK_PAN:
+
+            draw_sprite_ext(
+                spr_frying_pan,
+                0,
+                card_center_x,
+                card_top + 70,
+                1.8,
+                1.8,
+                0,
+                c_white,
+                1
+            );
+
+        break;
+
+
+        case UP_PAN_DAMAGE:
+
+            draw_sprite_ext(
+                spr_frying_pan,
+                0,
+                card_center_x,
+                card_top + 70,
+                1.8,
+                1.8,
+                0,
+                c_white,
+                1
+            );
+
+        break;
+    }
+
+
+    // --------------------------
+    // UPGRADE TITLES
+    // --------------------------
+
+    draw_set_font(fnt_help);
+    draw_set_color(c_white);
+
+    switch (upgrade)
+    {
+        case UP_KNIFE_DAMAGE:
+
+            draw_text(
+                card_center_x,
+                card_top + 145,
+                "Sharper Knives"
+            );
+
+        break;
+
+
+        case UP_KNIFE_SPEED:
+
+            draw_text(
+                card_center_x,
+                card_top + 145,
+                "Quick Hands"
+            );
+
+        break;
+
+
+        case UP_UNLOCK_PAN:
+
+            draw_text(
+                card_center_x,
+                card_top + 145,
+                "Frying Pan"
+            );
+
+        break;
+
+
+        case UP_PAN_DAMAGE:
+
+            draw_text(
+                card_center_x,
+                card_top + 145,
+                "Heavy Pan"
+            );
+
+        break;
+    }
+
+
+    // --------------------------
+    // UPGRADE DESCRIPTIONS
+    // --------------------------
+
+    switch (upgrade)
+    {
+        case UP_KNIFE_DAMAGE:
+
+            draw_text_transformed(
+                card_center_x,
+                card_top + 195,
+                "+1 Knife Damage",
+                0.7,
+                0.7,
+                0
+            );
+
+        break;
+
+
+        case UP_KNIFE_SPEED:
+
+            draw_text_transformed(
+                card_center_x,
+                card_top + 195,
+                "Faster Knife Attacks",
+                0.65,
+                0.65,
+                0
+            );
+
+        break;
+
+
+        case UP_UNLOCK_PAN:
+
+            draw_text_transformed(
+                card_center_x,
+                card_top + 195,
+                "Unlock Weapon",
+                0.8,
+                0.8,
+                0
+            );
+
+        break;
+
+
+        case UP_PAN_DAMAGE:
+
+            draw_text_transformed(
+                card_center_x,
+                card_top + 195,
+                "+1 Pan Damage",
+                0.8,
+                0.8,
+                0
+            );
+
+        break;
+    }
+
+
+    // --------------------------
+    // KEYBOARD NUMBERS
+    // --------------------------
+
+    draw_text(
+        card_center_x,
+        card_top + 260,
+        "[" + string(i + 1) + "]"
     );
 }
-else
-{
-    // Title
-    draw_text(
-        card2_x,
-        card_top + 145,
-        "Heavy Pan"
-    );
-
-    // Description
-    draw_text_transformed(
-        card2_x,
-        card_top + 195,
-        "+1 Pan Damage",
-        0.8,
-        0.8,
-        0
-    );
-}
-
-// Number
-draw_text(
-    card2_x,
-    card_top + 260,
-    "[2]"
-);
-
-
-// ==============================
-// CARD 3 TEXT
-// ==============================
-
-draw_set_font(fnt_help);
-
-// Title
-draw_text(
-    card3_x,
-    card_top + 145,
-    "Quick Hands"
-);
-
-// Description
-draw_text_transformed(
-    card3_x,
-    card_top + 195,
-    "Faster Knife Attacks",
-    0.65,
-    0.65,
-    0
-);
-
-// Number
-draw_text(
-    card3_x,
-    card_top + 260,
-    "[3]"
-);
 
 
 // ==============================

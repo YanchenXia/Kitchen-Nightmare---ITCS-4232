@@ -1,4 +1,4 @@
-if (global.game_over)
+if (global.game_over || global.run_complete)
 {
     var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;
