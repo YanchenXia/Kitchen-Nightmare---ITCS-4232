@@ -1,4 +1,4 @@
-if (global.game_over || global.run_complete)
+if (global.game_over || global.boss_defeated)
 {
     var cx = display_get_gui_width() / 2;
     var cy = display_get_gui_height() / 2;
@@ -8,12 +8,12 @@ if (global.game_over || global.run_complete)
 
     if (point_in_rectangle(
         mx, my,
-        cx - 120, cy + 120,
-        cx + 120, cy + 180
+        cx - 150, cy + 120,
+        cx + 150, cy + 190
     ))
     {
         global.game_over = false;
-        global.run_complete = false;
+        global.boss_defeated = false;
 
         room_goto(Home);
     }

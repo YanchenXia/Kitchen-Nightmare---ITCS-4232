@@ -76,5 +76,4 @@ xp_to_level = 5;
 
 global.game_paused = false;
 global.game_over = false;
-global.run_complete = false;
 
