@@ -25,9 +25,9 @@ hurt_timer = 0;
 
 attack_timer = 0;
 attack_delay = 45;
-attack_range = 350;
+attack_range = 200;
 
-knife_damage = 100;
+knife_damage = 1;
 
 // Keep this for future upgrades
 projectile_count = 1;

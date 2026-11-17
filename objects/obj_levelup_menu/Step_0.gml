@@ -172,6 +172,14 @@ if (selected_upgrade != -1)
         case UP_PAN_DAMAGE:
             p.pan_damage += 1;
         break;
+		
+		// Michelin Star - Restore Health
+		case UP_HEAL:
+		    p.hp = min(
+		        p.max_hp,
+		        p.hp + 25
+		    );
+		break;
     }
 
 

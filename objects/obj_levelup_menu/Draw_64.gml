@@ -237,6 +237,22 @@ for (var i = 0; i < 3; i++)
             );
 
         break;
+		
+		case UP_HEAL:
+
+		    draw_sprite_ext(
+		        spr_Mstar,
+		        0,
+		        card_center_x,
+		        card_top + 70,
+		        1.0,
+		        1.0,
+		        0,
+		        c_white,
+		        1
+		    );
+
+		break;
     }
 
 
@@ -291,6 +307,16 @@ for (var i = 0; i < 3; i++)
             );
 
         break;
+		
+		case UP_HEAL:
+
+		    draw_text(
+		        card_center_x,
+		        card_top + 145,
+		        "Michelin Star"
+		    );
+
+		break;
     }
 
 
@@ -354,6 +380,19 @@ for (var i = 0; i < 3; i++)
             );
 
         break;
+		
+		case UP_HEAL:
+
+		    draw_text_transformed(
+		        card_center_x,
+		        card_top + 195,
+		        "Restore 25 HP",
+		        0.8,
+		        0.8,
+		        0
+		    );
+
+		break;
     }
 
 
