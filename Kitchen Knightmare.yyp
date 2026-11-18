@@ -45,6 +45,7 @@
     {"id":{"name":"button_play","path":"objects/button_play/button_play.yy",},},
     {"id":{"name":"button_quit","path":"objects/button_quit/button_quit.yy",},},
     {"id":{"name":"button_setting","path":"objects/button_setting/button_setting.yy",},},
+    {"id":{"name":"button_sfx_mute","path":"objects/button_sfx_mute/button_sfx_mute.yy",},},
     {"id":{"name":"obj_attack_fx","path":"objects/obj_attack_fx/obj_attack_fx.yy",},},
     {"id":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},},
     {"id":{"name":"obj_enemy_spawner","path":"objects/obj_enemy_spawner/obj_enemy_spawner.yy",},},

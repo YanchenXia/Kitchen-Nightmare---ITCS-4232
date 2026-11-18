@@ -170,11 +170,16 @@ if (pan_unlocked)
             pan.damage = pan_damage;
 
             // Swing SFX only happens when an enemy triggered it
-            audio_play_sound(
-                snd_pan_hit,
-                1,
-                false
-            );
+           var sfx = audio_play_sound(snd_pan_hit, 1, false);
+
+           if (global.sfx_muted)
+             {
+                audio_sound_gain(sfx, 0, 0);
+             }
+          else
+            {
+               audio_sound_gain(sfx, global.sfx_volume, 0);
+             }
 
             pan_timer = pan_attack_delay;
         }
