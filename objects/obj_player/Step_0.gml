@@ -107,9 +107,6 @@ if (attack_timer <= 0)
                 knife.speed = 8;
                 knife.damage = knife_damage;
 
-                // Knife throwing sound
-                audio_play_sound(snd_knife_throw, 1, false);
-
                 attack_timer = attack_delay;
             }
         }

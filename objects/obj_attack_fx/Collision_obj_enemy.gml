@@ -18,6 +18,16 @@ if (other.hp <= 0)
         0,
         obj_recipe
     );
+	// ==============================
+	// HIT EFFECT
+	// ==============================
+
+	instance_create_depth(
+	    other.x,
+	    other.y,
+	    other.depth - 2,
+	    obj_hitfx
+	);
 
     audio_play_sound(snd_pan_hit_enemy, 1, false);
     instance_destroy(other);
