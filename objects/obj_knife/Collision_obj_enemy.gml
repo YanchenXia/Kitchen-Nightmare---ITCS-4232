@@ -1,7 +1,7 @@
 other.hp -= damage;
 
 // Flash enemy
-other.hit_flash_timer = 5;
+other.hit_flash_timer = 8;
 
 
 if (other.hp <= 0)

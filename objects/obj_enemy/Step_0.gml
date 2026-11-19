@@ -20,9 +20,4 @@ if (instance_exists(obj_player))
 if (hit_flash_timer > 0)
 {
     hit_flash_timer--;
-    image_blend = c_yellow;
-}
-else
-{
-    image_blend = c_white;
 }

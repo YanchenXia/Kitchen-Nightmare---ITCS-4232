@@ -1,4 +1,4 @@
 event_inherited();
 
-hp = 1;
+hp = 2;
 move_speed = 4;
