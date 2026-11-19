@@ -1,6 +1,6 @@
 if (!variable_global_exists("music_volume"))
 {
-    global.music_volume = 0.6;
+    global.music_volume = 0.5;
 }
 
 if (!variable_global_exists("music_track"))
@@ -25,7 +25,7 @@ if (!variable_global_exists("sfx_muted"))
 
 if (!variable_global_exists("sfx_volume"))
 {
-    global.sfx_volume = 0.8;
+    global.sfx_volume = 0.4;
 }
 
 if (global.current_music == -1 || !audio_is_playing(global.current_music))
