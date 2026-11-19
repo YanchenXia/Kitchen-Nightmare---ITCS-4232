@@ -21,9 +21,34 @@ if (move_x != 0 || move_y != 0)
     move_y /= move_length;
 }
 
-// Move player
-x += move_x * move_speed;
-y += move_y * move_speed;
+// ==============================
+// MOVE WITH OBSTACLE COLLISION
+// ==============================
+
+var move_amount_x = move_x * move_speed;
+var move_amount_y = move_y * move_speed;
+
+
+// Horizontal movement
+if (!place_meeting(
+    x + move_amount_x,
+    y,
+    obj_kitchen_obstacle
+))
+{
+    x += move_amount_x;
+}
+
+
+// Vertical movement
+if (!place_meeting(
+    x,
+    y + move_amount_y,
+    obj_kitchen_obstacle
+))
+{
+    y += move_amount_y;
+}
 
 if (move_x != 0 || move_y != 0)
 {

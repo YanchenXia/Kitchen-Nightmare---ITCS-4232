@@ -4,7 +4,7 @@
 
 // TESTING:
 // Set to 300 to immediately trigger boss
-run_time = 260;
+run_time = 0;
 
 // FINAL VERSION:
 // run_time = 0;

@@ -9,7 +9,10 @@
     "name":"Objects",
     "path":"folders/Object/Objects.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_kitchen_obstacle",
+    "path":"objects/obj_kitchen_obstacle/obj_kitchen_obstacle.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

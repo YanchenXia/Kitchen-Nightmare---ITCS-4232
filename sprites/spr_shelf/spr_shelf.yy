@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_shelf",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":149,
   "bbox_left":0,
   "bbox_right":99,
-  "bbox_top":0,
+  "bbox_top":38,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
@@ -17,7 +17,7 @@
   "gridX":0,
   "gridY":0,
   "height":150,
-  "HTile":false,
+  "HTile":true,
   "layers":[
     {"$GMImageLayer":"","%Name":"e9443d37-293c-4c2d-85aa-1eff5469a465","blendMode":0,"displayName":"default","isLocked":false,"name":"e9443d37-293c-4c2d-85aa-1eff5469a465","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],

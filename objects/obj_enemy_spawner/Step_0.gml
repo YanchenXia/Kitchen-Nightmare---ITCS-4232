@@ -21,53 +21,53 @@ if (global.run_complete)
 switch (global.difficulty_level)
 {
     case 1:
-        spawn_delay = 100;
-        max_enemies = 12;
+        spawn_delay = 50;
+        max_enemies = 10;
     break;
 
     case 2:
-        spawn_delay = 95;
-        max_enemies = 14;
+        spawn_delay = 45;
+        max_enemies = 20;
     break;
 
     case 3:
-        spawn_delay = 90;
-        max_enemies = 16;
+        spawn_delay = 40;
+        max_enemies = 30;
     break;
 
     case 4:
-        spawn_delay = 82;
-        max_enemies = 18;
+        spawn_delay = 35;
+        max_enemies = 40;
     break;
 
     case 5:
-        spawn_delay = 75;
-        max_enemies = 21;
+        spawn_delay = 30;
+        max_enemies = 50;
     break;
 
     case 6:
-        spawn_delay = 68;
-        max_enemies = 24;
+        spawn_delay = 25;
+        max_enemies = 60;
     break;
 
     case 7:
-        spawn_delay = 60;
-        max_enemies = 28;
+        spawn_delay = 20;
+        max_enemies = 70;
     break;
 
     case 8:
-        spawn_delay = 54;
-        max_enemies = 32;
+        spawn_delay = 15;
+        max_enemies = 80;
     break;
 
     case 9:
-        spawn_delay = 48;
-        max_enemies = 36;
+        spawn_delay = 10;
+        max_enemies = 90;
     break;
 
     case 10:
-        spawn_delay = 42;
-        max_enemies = 40;
+        spawn_delay = 5;
+        max_enemies = 100;
     break;
 }
 

@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_stove",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":119,
   "bbox_left":0,
   "bbox_right":91,
-  "bbox_top":0,
+  "bbox_top":46,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
