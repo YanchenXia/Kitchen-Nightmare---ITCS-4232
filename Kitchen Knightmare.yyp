@@ -23,7 +23,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Kitchen Knightmare",
   "resources":[
@@ -34,6 +34,7 @@
     {"id":{"name":"buttom_main","path":"objects/buttom_main/buttom_main.yy",},},
     {"id":{"name":"buttom_retry","path":"objects/buttom_retry/buttom_retry.yy",},},
     {"id":{"name":"button_back","path":"objects/button_back/button_back.yy",},},
+    {"id":{"name":"button_continue","path":"objects/button_continue/button_continue.yy",},},
     {"id":{"name":"button_help","path":"objects/button_help/button_help.yy",},},
     {"id":{"name":"button_music_fullscreen_no","path":"objects/button_music_fullscreen_no/button_music_fullscreen_no.yy",},},
     {"id":{"name":"button_music_fullscreen_yes","path":"objects/button_music_fullscreen_yes/button_music_fullscreen_yes.yy",},},
@@ -80,6 +81,7 @@
     {"id":{"name":"Home","path":"rooms/Home/Home.yy",},},
     {"id":{"name":"Kitchen","path":"rooms/Kitchen/Kitchen.yy",},},
     {"id":{"name":"Setting","path":"rooms/Setting/Setting.yy",},},
+    {"id":{"name":"Tip","path":"rooms/Tip/Tip.yy",},},
     {"id":{"name":"snd_death","path":"sounds/snd_death/snd_death.yy",},},
     {"id":{"name":"snd_knife_stab","path":"sounds/snd_knife_stab/snd_knife_stab.yy",},},
     {"id":{"name":"snd_knife_throw","path":"sounds/snd_knife_throw/snd_knife_throw.yy",},},
@@ -121,6 +123,7 @@
     {"roomId":{"name":"Kitchen","path":"rooms/Kitchen/Kitchen.yy",},},
     {"roomId":{"name":"Setting","path":"rooms/Setting/Setting.yy",},},
     {"roomId":{"name":"Help","path":"rooms/Help/Help.yy",},},
+    {"roomId":{"name":"Tip","path":"rooms/Tip/Tip.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

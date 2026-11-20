@@ -1,1 +1,1 @@
-room_goto(Kitchen)
+room_goto(Tip)
