@@ -50,7 +50,8 @@ draw_text(
 // ==============================
 
 var total_width =
-    (card_width * 3) + (card_gap * 2);
+    (card_width * card_count)
+    + (card_gap * (card_count - 1));
 
 var start_x =
     (gui_w - total_width) / 2;
@@ -59,78 +60,35 @@ var card_top = 220;
 var card_bottom = card_top + card_height;
 
 
-// Card 1
-var card1_left = start_x;
-var card1_right = card1_left + card_width;
-
-// Card 2
-var card2_left = card1_right + card_gap;
-var card2_right = card2_left + card_width;
-
-// Card 3
-var card3_left = card2_right + card_gap;
-var card3_right = card3_left + card_width;
-
-
 // ==============================
 // CARD BACKGROUNDS
 // ==============================
 
-// Card 1
-if (hovered_card == 1)
+for (var i = 0; i < card_count; i++)
 {
-    draw_set_color(c_gray);
+    var card_left =
+        start_x + i * (card_width + card_gap);
+
+    var card_right =
+        card_left + card_width;
+
+    if (hovered_card == i + 1)
+    {
+        draw_set_color(c_gray);
+    }
+    else
+    {
+        draw_set_color(c_dkgray);
+    }
+
+    draw_rectangle(
+        card_left,
+        card_top,
+        card_right,
+        card_bottom,
+        false
+    );
 }
-else
-{
-    draw_set_color(c_dkgray);
-}
-
-draw_rectangle(
-    card1_left,
-    card_top,
-    card1_right,
-    card_bottom,
-    false
-);
-
-
-// Card 2
-if (hovered_card == 2)
-{
-    draw_set_color(c_gray);
-}
-else
-{
-    draw_set_color(c_dkgray);
-}
-
-draw_rectangle(
-    card2_left,
-    card_top,
-    card2_right,
-    card_bottom,
-    false
-);
-
-
-// Card 3
-if (hovered_card == 3)
-{
-    draw_set_color(c_gray);
-}
-else
-{
-    draw_set_color(c_dkgray);
-}
-
-draw_rectangle(
-    card3_left,
-    card_top,
-    card3_right,
-    card_bottom,
-    false
-);
 
 
 // ==============================
@@ -140,29 +98,31 @@ draw_rectangle(
 var card_center_x = 0;
 var upgrade = -1;
 
-for (var i = 0; i < 3; i++)
+for (var i = 0; i < card_count; i++)
 {
     // --------------------------
-    // GET CARD CENTER
-    // --------------------------
+	// GET CARD CENTER
+	// --------------------------
 
-    switch (i)
-    {
-        case 0:
-            card_center_x = (card1_left + card1_right) / 2;
-            upgrade = choice_1;
-        break;
+	card_center_x =
+	    start_x
+	    + i * (card_width + card_gap)
+	    + card_width / 2;
 
-        case 1:
-            card_center_x = (card2_left + card2_right) / 2;
-            upgrade = choice_2;
-        break;
+	switch (i)
+	{
+	    case 0:
+	        upgrade = choice_1;
+	    break;
 
-        case 2:
-            card_center_x = (card3_left + card3_right) / 2;
-            upgrade = choice_3;
-        break;
-    }
+	    case 1:
+	        upgrade = choice_2;
+	    break;
+
+	    case 2:
+	        upgrade = choice_3;
+	    break;
+	}
 
 
     // --------------------------

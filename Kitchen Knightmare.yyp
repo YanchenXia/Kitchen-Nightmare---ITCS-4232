@@ -23,7 +23,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.0.27",
   },
   "name":"Kitchen Knightmare",
   "resources":[
@@ -66,6 +66,7 @@
     {"id":{"name":"obj_levelup_menu","path":"objects/obj_levelup_menu/obj_levelup_menu.yy",},},
     {"id":{"name":"obj_lose_screen","path":"objects/obj_lose_screen/obj_lose_screen.yy",},},
     {"id":{"name":"obj_mstar","path":"objects/obj_mstar/obj_mstar.yy",},},
+    {"id":{"name":"obj_pause_menu","path":"objects/obj_pause_menu/obj_pause_menu.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"obj_potato","path":"objects/obj_potato/obj_potato.yy",},},
     {"id":{"name":"obj_rat","path":"objects/obj_rat/obj_rat.yy",},},

@@ -13,35 +13,14 @@ if (p == noone)
 var gui_w = display_get_gui_width();
 
 var total_width =
-    (card_width * 3)
-    + (card_gap * 2);
+    (card_width * card_count)
+    + (card_gap * (card_count - 1));
 
 var start_x =
     (gui_w - total_width) / 2;
 
 var card_top = 220;
 var card_bottom = card_top + card_height;
-
-
-// Card 1
-var card1_left = start_x;
-var card1_right = card1_left + card_width;
-
-
-// Card 2
-var card2_left =
-    card1_right + card_gap;
-
-var card2_right =
-    card2_left + card_width;
-
-
-// Card 3
-var card3_left =
-    card2_right + card_gap;
-
-var card3_right =
-    card3_left + card_width;
 
 
 // ==============================
@@ -54,41 +33,27 @@ var my = device_mouse_y_to_gui(0);
 hovered_card = 0;
 
 
-// Check which card mouse is over
-if (point_in_rectangle(
-    mx,
-    my,
-    card1_left,
-    card_top,
-    card1_right,
-    card_bottom
-))
+// Check only cards that exist
+for (var i = 0; i < card_count; i++)
 {
-    hovered_card = 1;
-}
+    var card_left =
+        start_x + i * (card_width + card_gap);
 
-else if (point_in_rectangle(
-    mx,
-    my,
-    card2_left,
-    card_top,
-    card2_right,
-    card_bottom
-))
-{
-    hovered_card = 2;
-}
+    var card_right =
+        card_left + card_width;
 
-else if (point_in_rectangle(
-    mx,
-    my,
-    card3_left,
-    card_top,
-    card3_right,
-    card_bottom
-))
-{
-    hovered_card = 3;
+    if (point_in_rectangle(
+        mx,
+        my,
+        card_left,
+        card_top,
+        card_right,
+        card_bottom
+    ))
+    {
+        hovered_card = i + 1;
+        break;
+    }
 }
 
 
@@ -152,11 +117,16 @@ if (selected_upgrade != -1)
 
         // Quick Hands
         case UP_KNIFE_SPEED:
-            p.attack_delay = max(
-                8,
-                p.attack_delay - 5
-            );
-        break;
+
+		    if (p.attack_delay > 8)
+		    {
+		        p.attack_delay = max(
+		            8,
+		            p.attack_delay - 5
+		        );
+		    }
+
+		break;
 
 
         // Unlock Frying Pan
